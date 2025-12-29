@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy GK Test (10 Questions)</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    max-width: 700px;
+  }
+  .question {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+  }
+  .question p {
+    font-weight: bold;
+  }
+  .options label {
+    display: block;
+    margin: 6px 0;
+    cursor: pointer;
+  }
+  .submit-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .submit-btn:hover {
+    background-color: #0056b3;
+  }
+  #result-container {
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #ccc;
+    border-radius: 5px;
+    background: #f4f4f4;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Very Easy GK Test (10 Questions)</h2>
+
+<form id="quizForm">
+
+<div class="question">
+  <p>1. What is the capital of India?</p>
+  <label><input type="radio" name="q1" value="A"> Mumbai</label>
+  <label><input type="radio" name="q1" value="B"> New Delhi</label>
+  <label><input type="radio" name="q1" value="C"> Chennai</label>
+  <label><input type="radio" name="q1" value="D"> Kolkata</label>
+</div>
+
+<div class="question">
+  <p>2. How many days are there in a week?</p>
+  <label><input type="radio" name="q2" value="A"> 5</label>
+  <label><input type="radio" name="q2" value="B"> 6</label>
+  <label><input type="radio" name="q2" value="C"> 7</label>
+  <label><input type="radio" name="q2" value="D"> 8</label>
+</div>
+
+<div class="question">
+  <p>3. Which is the national bird of India?</p>
+  <label><input type="radio" name="q3" value="A"> Crow</label>
+  <label><input type="radio" name="q3" value="B"> Sparrow</label>
+  <label><input type="radio" name="q3" value="C"> Peacock</label>
+  <label><input type="radio" name="q3" value="D"> Eagle</label>
+</div>
+
+<div class="question">
+  <p>4. Which planet is known as the Red Planet?</p>
+  <label><input type="radio" name="q4" value="A"> Earth</label>
+  <label><input type="radio" name="q4" value="B"> Mars</label>
+  <label><input type="radio" name="q4" value="C"> Venus</label>
+  <label><input type="radio" name="q4" value="D"> Jupiter</label>
+</div>
+
+<div class="question">
+  <p>5. How many hours are there in one day?</p>
+  <label><input type="radio" name="q5" value="A"> 12</label>
+  <label><input type="radio" name="q5" value="B"> 18</label>
+  <label><input type="radio" name="q5" value="C"> 24</label>
+  <label><input type="radio" name="q5" value="D"> 36</label>
+</div>
+
+<div class="question">
+  <p>6. Which animal is called the King of the Jungle?</p>
+  <label><input type="radio" name="q6" value="A"> Tiger</label>
+  <label><input type="radio" name="q6" value="B"> Elephant</label>
+  <label><input type="radio" name="q6" value="C"> Lion</label>
+  <label><input type="radio" name="q6" value="D"> Leopard</label>
+</div>
+
+<div class="question">
+  <p>7. What is the color of the sun as seen from Earth?</p>
+  <label><input type="radio" name="q7" value="A"> Red</label>
+  <label><input type="radio" name="q7" value="B"> Blue</label>
+  <label><input type="radio" name="q7" value="C"> Yellow</label>
+  <label><input type="radio" name="q7" value="D"> Green</label>
+</div>
+
+<div class="question">
+  <p>8. What do we call a baby dog?</p>
+  <label><input type="radio" name="q8" value="A"> Cub</label>
+  <label><input type="radio" name="q8" value="B"> Puppy</label>
+  <label><input type="radio" name="q8" value="C"> Kitten</label>
+  <label><input type="radio" name="q8" value="D"> Calf</label>
+</div>
+
+<div class="question">
+  <p>9. Which shape has three sides?</p>
+  <label><input type="radio" name="q9" value="A"> Square</label>
+  <label><input type="radio" name="q9" value="B"> Rectangle</label>
+  <label><input type="radio" name="q9" value="C"> Triangle</label>
+  <label><input type="radio" name="q9" value="D"> Circle</label>
+</div>
+
+<div class="question">
+  <p>10. Which festival is called the Festival of Lights?</p>
+  <label><input type="radio" name="q10" value="A"> Holi</label>
+  <label><input type="radio" name="q10" value="B"> Eid</label>
+  <label><input type="radio" name="q10" value="C"> Diwali</label>
+  <label><input type="radio" name="q10" value="D"> Christmas</label>
+</div>
+
+<button type="button" class="submit-btn" onclick="generateResult()">Submit</button>
+
+</form>
+
+<div id="result-container">
+  <h3>Selected Answers</h3>
+  <div id="result-area">Attempt the test and click submit</div>
+</div>
+
+<script>
+function generateResult() {
+  let result = [];
+  for (let i = 1; i <= 10; i++) {
+    let options = document.getElementsByName("q" + i);
+    let selected = "E";
+    for (let opt of options) {
+      if (opt.checked) {
+        selected = opt.value;
+        break;
+      }
+    }
+    result.push(i + "." + selected);
+  }
+  document.getElementById("result-area").innerText = result.join(", ");
+}
+</script>
+
+</body>
+</html>
